@@ -1,0 +1,238 @@
+{
+  "info": {
+    "name": "StarWarsApp API Tests",
+    "description": "API test cases for StarWarsApp - SWAPI endpoints validation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "starwars-app-qa-2026",
+    "version": "1.0.0"
+  },
+  "item": [
+    {
+      "name": "TC-API-01: Fetch Luke Skywalker",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Name is Luke Skywalker', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.name).to.eql('Luke Skywalker');",
+              "});",
+              "pm.test('Height is 172', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.height).to.eql('172');",
+              "});",
+              "pm.test('Mass is 77', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.mass).to.eql('77');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://swapi.dev/api/people/1/",
+          "protocol": "https",
+          "host": ["swapi", "dev"],
+          "path": ["api", "people", "1"]
+        }
+      }
+    },
+    {
+      "name": "TC-API-02: Fetch Darth Vader",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Name is Darth Vader', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.name).to.eql('Darth Vader');",
+              "});",
+              "pm.test('Height is 202', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.height).to.eql('202');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://swapi.dev/api/people/4/",
+          "protocol": "https",
+          "host": ["swapi", "dev"],
+          "path": ["api", "people", "4"]
+        }
+      }
+    },
+    {
+      "name": "TC-API-03: Fetch Invalid ID (404)",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 404', function() {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://swapi.dev/api/people/999/",
+          "protocol": "https",
+          "host": ["swapi", "dev"],
+          "path": ["api", "people", "999"]
+        }
+      }
+    },
+    {
+      "name": "TC-API-04: Search for Luke",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Search results contain Luke Skywalker', function() {",
+              "    var jsonData = pm.response.json();",
+              "    var found = jsonData.results.some(character => character.name === 'Luke Skywalker');",
+              "    pm.expect(found).to.be.true;",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://swapi.dev/api/people/?search=luke",
+          "protocol": "https",
+          "host": ["swapi", "dev"],
+          "path": ["api", "people"],
+          "query": [
+            {
+              "key": "search",
+              "value": "luke"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "TC-API-05: Fetch Millennium Falcon",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Starship name is Millennium Falcon', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.name).to.eql('Millennium Falcon');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://swapi.dev/api/starships/10/",
+          "protocol": "https",
+          "host": ["swapi", "dev"],
+          "path": ["api", "starships", "10"]
+        }
+      }
+    },
+    {
+      "name": "TC-API-06: Fetch Invalid Starship ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 404', function() {",
+              "    pm.response.to.have.status(404);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://swapi.dev/api/starships/999/",
+          "protocol": "https",
+          "host": ["swapi", "dev"],
+          "path": ["api", "starships", "999"]
+        }
+      }
+    },
+    {
+      "name": "ADD-API-01: Fetch Wookiee Format",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('Status code is 200', function() {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test('Response keys are in Wookiee language', function() {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('whrascwo');",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://swapi.dev/api/people/1/?format=wookiee",
+          "protocol": "https",
+          "host": ["swapi", "dev"],
+          "path": ["api", "people", "1"],
+          "query": [
+            {
+              "key": "format",
+              "value": "wookiee"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

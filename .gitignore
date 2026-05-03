@@ -1,0 +1,11 @@
+# Ignore Postman environment files
+*.postman_environment.json
+
+# Ignore OS metadata
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore Node modules (if using Newman)
+node_modules/
+package-lock.json
