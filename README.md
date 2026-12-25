@@ -4,8 +4,6 @@ This repository contains API test scripts used for QA testing of the StarWarsApp
 
 ## Author
 Erza Akbar  
-Mid QA Engineer Candidate  
-Worlder TEAM Pte. Ltd  
 Date: 2 May 2026
 
 ## Prerequisites
@@ -32,3 +30,4 @@ npm install -g newman
 
 # Run the collection
 newman run StarWarsApp-API-Tests.postman_collection.json
+```
